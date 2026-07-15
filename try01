@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Private Message</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+.card {
+    width: 90%;
+    max-width: 420px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 25px;
+    padding: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.icon {
+    font-size: 45px;
+}
+
+h2 {
+    margin: 10px 0;
+}
+
+.subtitle {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+#message {
+    margin-top: 20px;
+    background: rgba(0,0,0,0.3);
+    padding: 18px;
+    border-radius: 15px;
+    text-align: left;
+    line-height: 1.6;
+    font-size: 15px;
+    min-height: 200px;
+    max-height: 55vh;
+    overflow-y: auto;
+    white-space: pre-line;
+}
+
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 15px;
+    background: #22c55e;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.fade {
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cursor {
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="card">
+
+<div class="icon">🔐</div>
+
+<h2>Friendship.exe</h2>
+
+<div class="subtitle">
+A small message waiting for you...
+</div>
+
+
+<div id="message">
+System locked 🔒
+
+Someone left you a private message.
+
+Click below to run the file.
+</div>
+
+
+<button onclick="startMessage()">
+Run Friendship.exe 💻
+</button>
+
+
+</div>
+
+
+
+<script>
+
+function startMessage(){
+
+document.querySelector("button").style.display="none";
+
+let message =
+`Booting Friendship.exe...
+
+Checking memories...
+██████████ 100%
+
+Searching for the problem...
+
+⚠️ Bug found:
+
+"Abhi got angry and said things he shouldn't have"
+
+Running repair mode...
+
+✓ Ego.exe removed
+✓ Anger.dll deleted
+✓ Realization installed
+
+--------------------------------
+
+Okay... jokes apart 😅
+
+Mujhe pata hai jo maine bola woh sahi nahi tha.
+
+Gusse mein maine kuch aisa bol diya jo nahi bolna chahiye tha, and I’m genuinely sorry for that.
+
+Kabhi kabhi emotions control le lete hain, but that doesn't make it right.
+
+I don't expect you to just forget everything instantly or reply because of this message.
+
+Bas itna bolna tha ki I really value our friendship, and I regret hurting you.
+
+Agar kabhi mann kare baat karne ka, I’ll be happy.
+
+Till then, take care 😊
+
+System status:
+Friendship still important ❤️
+
+— Abhi`;
+
+let box=document.getElementById("message");
+
+box.innerHTML="";
+
+box.classList.add("fade");
+
+let i=0;
+
+
+function type(){
+
+if(i < message.length){
+
+box.innerHTML += message.charAt(i);
+
+i++;
+
+setTimeout(type,35);
+
+}
+
+else {
+
+box.innerHTML += "\n\n> Waiting for response... <span class='cursor'>█</span>";
+
+}
+
+}
+
+
+type();
+
+}
+
+</script>
+
+
+</body>
+</html>
